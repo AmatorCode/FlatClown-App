@@ -1,0 +1,32 @@
+# Projekt Xcode generowany przez XcodeGen:  brew install xcodegen && bash ../tools/ios_prepare.sh && xcodegen
+name: FlatClown
+options:
+  bundleIdPrefix: pl.amatorcode
+  deploymentTarget:
+    iOS: "15.0"
+configFiles:
+  Debug: Version.xcconfig
+  Release: Version.xcconfig
+targets:
+  FlatClown:
+    type: application
+    platform: iOS
+    sources:
+      - path: FlatClown
+        excludes:
+          - "www/**"
+      - path: FlatClown/www
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: pl.amatorcode.flatclown
+        PRODUCT_NAME: FlatClown
+        INFOPLIST_FILE: FlatClown/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SWIFT_VERSION: "5.0"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_STYLE: Automatic
+        # Wpisz tu swój Team ID z developer.apple.com (albo wybierz Team w Xcode → Signing & Capabilities):
+        DEVELOPMENT_TEAM: ""

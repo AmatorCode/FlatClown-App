@@ -1,0 +1,47 @@
+name: Android APK
+
+on:
+  push:
+    tags: ['v*']
+    branches: [main]
+    paths: ['android/**', 'index.html', 'version.json', '.github/workflows/android.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Build unsigned release APK
+        working-directory: android
+        run: ./gradlew --no-daemon assembleRelease
+      - name: Rename
+        run: |
+          VER=$(jq -r .version version.json)
+          echo "VER=$VER" >> "$GITHUB_ENV"
+          cp android/app/build/outputs/apk/release/app-release-unsigned.apk "FlatClown-$VER-unsigned.apk"
+          sha256sum "FlatClown-$VER-unsigned.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FlatClown-${{ env.VER }}-unsigned
+          path: FlatClown-*-unsigned.apk
+      # Przy tagu v*: szkic wydania z NIEPODPISANYM APK. Podpisujesz go u siebie i dopiero wtedy publikujesz.
+      - name: Draft release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" FlatClown-*-unsigned.apk --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" FlatClown-*-unsigned.apk --draft \
+              --title "FlatClown $VER" \
+              --notes "Android: pobierz FlatClown-$VER.apk (podpisany kluczem autora). / Download the signed FlatClown-$VER.apk."
+          fi

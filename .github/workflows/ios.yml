@@ -1,0 +1,26 @@
+name: iOS build check
+
+on:
+  push:
+    branches: [main]
+    paths: ['ios/**', 'index.html', 'version.json', '.github/workflows/ios.yml']
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Prepare & generate project
+        run: |
+          bash tools/ios_prepare.sh
+          cd ios && xcodegen
+      - name: Build (simulator, bez podpisu – tylko kontrola kompilacji)
+        working-directory: ios
+        run: |
+          xcodebuild -project FlatClown.xcodeproj -scheme FlatClown \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO build | tail -30
+          test "${PIPESTATUS[0]}" -eq 0

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upd_title">FlatClown update</string>
+    <string name="upd_msg">A new version of FlatClown is available: %1$s (you have %2$s). Download and install it now?</string>
+    <string name="upd_later">Later</string>
+    <string name="upd_update">Update</string>
+    <string name="upd_downloading">Downloading update… %1$d%%</string>
+    <string name="upd_latest">You have the latest version.</string>
+    <string name="upd_failed">Could not check for updates (no internet?).</string>
+    <string name="upd_bad_sig">Update rejected: it is not signed with the FlatClown author’s key.</string>
+    <string name="upd_bad_file">Update rejected: the file is damaged or does not match.</string>
+    <string name="upd_allow_title">Permission needed</string>
+    <string name="upd_allow_msg">To install the update, allow FlatClown to install apps on the next screen and come back.</string>
+    <string name="upd_settings">Settings</string>
+    <string name="upd_install_failed">Installation failed: %1$s</string>
+</resources>

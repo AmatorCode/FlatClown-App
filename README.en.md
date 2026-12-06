@@ -54,6 +54,30 @@ The installed app checks for a new version by itself (on start, when you come ba
 
 Releasing a new version (for the author): `python3 tools/bump_version.py`, then commit and push to `main`.
 
+## Android app (APK signed with the author's key)
+
+Download `FlatClown-<version>.apk` from [Releases](https://github.com/AmatorCode/FlatClown-App/releases/latest) and install it (Android will ask you to allow installs from this source).
+
+**Updates:** the app checks releases **only** in this repository, asks for your consent and only then downloads the APK. Before installing it verifies that the new file is signed with **the same key** as the installed app (and that its SHA-256 matches). An APK with a different key is rejected – also by Android itself. The private key stays with the author and is not on GitHub.
+
+**Releasing a new version (author):**
+1. Once: `bash tools/android_keygen.sh` – creates `~/flatclown-release.jks`. **Back up the key and its password.**
+2. Bump the version (`python3 tools/bump_version.py`), push, then tag: `git tag v<version> && git push --tags`.
+3. GitHub Actions builds `FlatClown-<version>-unsigned.apk` and creates a **draft** release.
+4. Download it and sign it locally: `bash tools/android_sign.sh FlatClown-<version>-unsigned.apk`.
+5. Upload the signed `FlatClown-<version>.apk` to the draft, delete the `-unsigned` file and click **Publish**.
+
+## iPhone and iPad app
+
+The project lives in `ios/` (WKWebView, iPhone + iPad, full screen, system language). Building needs a Mac with Xcode and an Apple Developer account:
+
+```bash
+brew install xcodegen
+bash tools/ios_prepare.sh
+cd ios && xcodegen && open FlatClown.xcodeproj
+```
+In Xcode pick your Team (Signing & Capabilities) → Product → Archive → upload to App Store Connect (TestFlight / App Store). iOS updates come through the App Store, signed with your Apple certificate – nobody else can ship updates to your app.
+
 ## Support
 
 If you like it, support the creator: **[paypal.me/pwrp543](https://paypal.me/pwrp543)** (the ♥ Support button at the top of the app).

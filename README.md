@@ -55,6 +55,30 @@ Zainstalowana aplikacja sama sprawdza, czy jest nowa wersja (przy starcie, przy 
 
 Wydanie nowej wersji (dla autora): `python3 tools/bump_version.py`, potem commit i push na `main`.
 
+## Aplikacja na Androida (APK podpisany kluczem autora)
+
+Pobierz `FlatClown-<wersja>.apk` z [Releases](https://github.com/AmatorCode/FlatClown-App/releases/latest) i zainstaluj (Android poprosi o zgodę na instalację z tego źródła).
+
+**Aktualizacje:** aplikacja sama sprawdza wydania **tylko** w tym repozytorium, pyta o zgodę i dopiero wtedy pobiera APK. Przed instalacją sprawdza, że nowy plik jest podpisany **tym samym kluczem** co zainstalowana aplikacja (i zgadza się jego SHA-256). APK z obcym kluczem jest odrzucany – także przez sam Android. Klucz prywatny jest tylko u autora, nie ma go na GitHubie.
+
+**Wydanie nowej wersji (autor):**
+1. Raz: `bash tools/android_keygen.sh` – tworzy `~/flatclown-release.jks`. **Zrób kopię zapasową klucza i hasła.**
+2. Podbij wersję (`python3 tools/bump_version.py`), wyślij zmiany i tag: `git tag v<wersja> && git push --tags`.
+3. GitHub Actions zbuduje `FlatClown-<wersja>-unsigned.apk` i utworzy **szkic** wydania.
+4. Pobierz go i podpisz u siebie: `bash tools/android_sign.sh FlatClown-<wersja>-unsigned.apk`.
+5. W szkicu wydania wgraj podpisany `FlatClown-<wersja>.apk`, usuń wersję `-unsigned` i kliknij **Publish**.
+
+## Aplikacja na iPhone i iPad
+
+Projekt jest w katalogu `ios/` (WKWebView, iPhone + iPad, pełny ekran, język systemu). Budowanie wymaga Maca z Xcode i konta Apple Developer:
+
+```bash
+brew install xcodegen
+bash tools/ios_prepare.sh
+cd ios && xcodegen && open FlatClown.xcodeproj
+```
+W Xcode wybierz swój Team (Signing & Capabilities) → Product → Archive → wyślij do App Store Connect (TestFlight / App Store). Aktualizacje na iOS przychodzą przez App Store i są podpisane Twoim certyfikatem Apple – nikt inny nie wyda aktualizacji Twojej aplikacji.
+
 ## Wesprzyj
 
 Jak ci się podoba, to wesprzyj twórcę: **[paypal.me/pwrp543](https://paypal.me/pwrp543)** (przycisk ♥ Wesprzyj u góry aplikacji).

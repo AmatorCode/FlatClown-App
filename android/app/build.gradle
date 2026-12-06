@@ -1,0 +1,47 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Wersja brana z ../../version.json (ta sama co w aplikacji webowej).
+def ver = new groovy.json.JsonSlurper().parse(rootProject.file('../version.json')).version as String
+def p = ver.tokenize('.').collect { it as int }          // 2026.12.06.04
+def vcode = (p[0] - 2000) * 1000000 + p[1] * 10000 + p[2] * 100 + p[3]
+
+// Aplikacja webowa jest pakowana do APK (nic nie jest pobierane z sieci przy starcie).
+copy {
+    from rootProject.file('../index.html')
+    into file('src/main/assets/www')
+}
+
+android {
+    namespace 'pl.amatorcode.flatclown'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'pl.amatorcode.flatclown'
+        minSdk 24
+        targetSdk 35
+        versionCode vcode
+        versionName ver
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            // Brak signingConfig: APK z GitHub Actions jest NIEPODPISANY.
+            // Podpisujesz go swoim kluczem na swoim komputerze (tools/android_sign.sh).
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildFeatures { buildConfig true }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+}

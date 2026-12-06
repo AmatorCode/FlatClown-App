@@ -3,3 +3,21 @@ __pycache__/
 *.pyc
 node_modules/
 _site/
+# Android
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/app/src/main/assets/www/
+*.apk
+*.idsig
+*.aab
+# Klucze – NIGDY w repozytorium
+*.jks
+*.keystore
+*.p12
+*.mobileprovision
+# iOS
+ios/FlatClown/www/
+ios/FlatClown.xcodeproj/
+ios/Version.xcconfig

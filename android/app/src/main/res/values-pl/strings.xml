@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upd_title">Aktualizacja FlatClown</string>
+    <string name="upd_msg">Dostępna jest nowa wersja FlatClown: %1$s (masz %2$s). Pobrać i zainstalować teraz?</string>
+    <string name="upd_later">Później</string>
+    <string name="upd_update">Zaktualizuj</string>
+    <string name="upd_downloading">Pobieram aktualizację… %1$d%%</string>
+    <string name="upd_latest">Masz najnowszą wersję.</string>
+    <string name="upd_failed">Nie udało się sprawdzić aktualizacji (brak internetu?).</string>
+    <string name="upd_bad_sig">Aktualizacja odrzucona: nie jest podpisana kluczem autora FlatClown.</string>
+    <string name="upd_bad_file">Aktualizacja odrzucona: plik jest uszkodzony albo się nie zgadza.</string>
+    <string name="upd_allow_title">Potrzebna zgoda</string>
+    <string name="upd_allow_msg">Aby zainstalować aktualizację, na następnym ekranie zezwól FlatClown na instalowanie aplikacji i wróć.</string>
+    <string name="upd_settings">Ustawienia</string>
+    <string name="upd_install_failed">Instalacja nie powiodła się: %1$s</string>
+</resources>

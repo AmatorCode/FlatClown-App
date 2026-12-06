@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upd_title">Оновлення FlatClown</string>
+    <string name="upd_msg">Доступна нова версія FlatClown: %1$s (у вас %2$s). Завантажити й встановити зараз?</string>
+    <string name="upd_later">Пізніше</string>
+    <string name="upd_update">Оновити</string>
+    <string name="upd_downloading">Завантаження оновлення… %1$d%%</string>
+    <string name="upd_latest">У вас найновіша версія.</string>
+    <string name="upd_failed">Не вдалося перевірити оновлення (немає інтернету?).</string>
+    <string name="upd_bad_sig">Оновлення відхилено: воно не підписане ключем автора FlatClown.</string>
+    <string name="upd_bad_file">Оновлення відхилено: файл пошкоджений або не збігається.</string>
+    <string name="upd_allow_title">Потрібен дозвіл</string>
+    <string name="upd_allow_msg">Щоб встановити оновлення, на наступному екрані дозвольте FlatClown встановлювати застосунки й поверніться.</string>
+    <string name="upd_settings">Налаштування</string>
+    <string name="upd_install_failed">Не вдалося встановити: %1$s</string>
+</resources>
