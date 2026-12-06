@@ -37,6 +37,18 @@ jobs:
         with:
           name: apksigner
           path: apksigner.jar
+      # Niepubliczny szkic "podpis-narzedzia" z apksigner.jar – do podpisywania na komputerze autora.
+      - name: Signer tools draft
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view podpis-narzedzia >/dev/null 2>&1; then
+            gh release upload podpis-narzedzia apksigner.jar --clobber
+          else
+            gh release create podpis-narzedzia apksigner.jar --draft --target "$GITHUB_SHA" \
+              --title "Narzędzia podpisu (nie publikować)" --notes "apksigner.jar z Android build-tools. Szkic roboczy – nie publikuj."
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: FlatClown-${{ env.VER }}-unsigned
