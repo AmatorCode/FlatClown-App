@@ -61,7 +61,10 @@ python3 -m http.server 8000
 | `manifest.json`, `sw.js`, `icon-*.png` | instalacja jako aplikacja i tryb offline |
 | `tools/i18n_src.txt` | tłumaczenia: `polski|en|de|es|fr|it|pt|uk` w jednej linii |
 | `tools/i18n_build.py` | wkleja tłumaczenia do `index.html` (`python3 tools/i18n_build.py`) |
-| `.github/workflows/pages.yml` | automatyczna publikacja na GitHub Pages |
+
+## Publikacja (GitHub Pages)
+
+Settings → Pages → *Build and deployment* → Source: **Deploy from a branch**, Branch: **main**, folder **/ (root)** → Save. Po minucie strona działa pod adresem z góry tej strony, a każdy push na `main` ją aktualizuje.
 
 ## Uwagi
 
