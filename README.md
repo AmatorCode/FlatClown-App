@@ -1,5 +1,7 @@
 # FlatClown 🤡🌍
 
+[![Otwarcia aplikacji](https://kounter.kerolloz.dev/badge/amatorcode-flatclown-app?silent=true&style=for-the-badge&label=otwarcia%20aplikacji&color=ff3b5c)](https://amatorcode.github.io/FlatClown-App/)
+
 **Płaska Ziemia. Prawdziwa fizyka. Zero powagi.**
 *Flat Earth. Real physics. Zero seriousness.*
 
@@ -65,6 +67,10 @@ python3 -m http.server 8000
 ## Publikacja (GitHub Pages)
 
 Settings → Pages → *Build and deployment* → Source: **Deploy from a branch**, Branch: **main**, folder **/ (root)** → Save. Po minucie strona działa pod adresem z góry tej strony, a każdy push na `main` ją aktualizuje.
+
+## Licznik otwarć
+
+Plakietka u góry pokazuje, ile razy otwarto aplikację pod adresem `amatorcode.github.io/FlatClown-App`. Liczy ją darmowa usługa [kounter](https://github.com/kerolloz/kounter): przy każdym otwarciu strona wysyła jedno zapytanie bez ciasteczek i bez adresu strony w nagłówku (`no-referrer`). Otwarcia z pliku na dysku ani z podglądu nie są liczone. Wyświetlenie samej plakietki tutaj licznika nie zwiększa. Aktualny stan: https://kounter.kerolloz.dev/count/amatorcode-flatclown-app
 
 ## Uwagi
 
