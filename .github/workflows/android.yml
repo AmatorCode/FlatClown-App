@@ -32,16 +32,21 @@ jobs:
         with:
           name: FlatClown-${{ env.VER }}-unsigned
           path: FlatClown-*-unsigned.apk
-      # Przy tagu v*: szkic wydania z NIEPODPISANYM APK. Podpisujesz go u siebie i dopiero wtedy publikujesz.
+      # Szkic wydania v<wersja> z NIEPODPISANYM APK (tworzony automatycznie przy nowej wersji w main).
+      # Podpisujesz go u siebie (tools/android_sign.sh) i dopiero wtedy publikujesz.
       - name: Draft release
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" FlatClown-*-unsigned.apk --clobber
-          else
-            gh release create "$GITHUB_REF_NAME" FlatClown-*-unsigned.apk --draft \
+          TAG="v$VER"
+          STATE=$(gh release view "$TAG" --json isDraft -q .isDraft 2>/dev/null || echo none)
+          if [ "$STATE" = "none" ]; then
+            gh release create "$TAG" FlatClown-*-unsigned.apk --draft --target "$GITHUB_SHA" \
               --title "FlatClown $VER" \
               --notes "Android: pobierz FlatClown-$VER.apk (podpisany kluczem autora). / Download the signed FlatClown-$VER.apk."
+          elif [ "$STATE" = "true" ]; then
+            gh release upload "$TAG" FlatClown-*-unsigned.apk --clobber
+          else
+            echo "Wydanie $TAG jest już opublikowane – nic nie zmieniam."
           fi

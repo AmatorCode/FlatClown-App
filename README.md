@@ -63,8 +63,8 @@ Pobierz `FlatClown-<wersja>.apk` z [Releases](https://github.com/AmatorCode/Flat
 
 **Wydanie nowej wersji (autor):**
 1. Raz: `bash tools/android_keygen.sh` – tworzy `~/flatclown-release.jks`. **Zrób kopię zapasową klucza i hasła.**
-2. Podbij wersję (`python3 tools/bump_version.py`), wyślij zmiany i tag: `git tag v<wersja> && git push --tags`.
-3. GitHub Actions zbuduje `FlatClown-<wersja>-unsigned.apk` i utworzy **szkic** wydania.
+2. Podbij wersję (`python3 tools/bump_version.py`) i wyślij zmiany do `main`.
+3. GitHub Actions zbuduje `FlatClown-<wersja>-unsigned.apk` i sam utworzy **szkic** wydania `v<wersja>`.
 4. Pobierz go i podpisz u siebie: `bash tools/android_sign.sh FlatClown-<wersja>-unsigned.apk`.
 5. W szkicu wydania wgraj podpisany `FlatClown-<wersja>.apk`, usuń wersję `-unsigned` i kliknij **Publish**.
 
