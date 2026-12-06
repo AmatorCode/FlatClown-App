@@ -65,7 +65,7 @@ Download `FlatClown-<version>.apk` from [Releases](https://github.com/AmatorCode
 2. Bump the version (`python3 tools/bump_version.py`) and push to `main`.
 3. GitHub Actions builds `FlatClown-<version>-unsigned.apk` and creates a **draft** release `v<version>` by itself.
 4. Download it and sign it locally: `bash tools/android_sign.sh FlatClown-<version>-unsigned.apk`.
-5. Upload the signed `FlatClown-<version>.apk` to the draft, delete the `-unsigned` file and click **Publish**.
+5. Put the signed `FlatClown-<version>.apk` into `release/` and push to `main`. The **Publish signed APK** workflow checks that it is signed by the key whose fingerprint is in `release/klucz-sha256.txt`, and only then publishes the release.
 
 ## iPhone and iPad app
 

@@ -66,7 +66,9 @@ Pobierz `FlatClown-<wersja>.apk` z [Releases](https://github.com/AmatorCode/Flat
 2. Podbij wersję (`python3 tools/bump_version.py`) i wyślij zmiany do `main`.
 3. GitHub Actions zbuduje `FlatClown-<wersja>-unsigned.apk` i sam utworzy **szkic** wydania `v<wersja>`.
 4. Pobierz go i podpisz u siebie: `bash tools/android_sign.sh FlatClown-<wersja>-unsigned.apk`.
-5. W szkicu wydania wgraj podpisany `FlatClown-<wersja>.apk`, usuń wersję `-unsigned` i kliknij **Publish**.
+5. Wrzuć podpisany `FlatClown-<wersja>.apk` do katalogu `release/` i wyślij do `main`. Workflow **Publish signed APK** sprawdzi, że podpisał go klucz o odcisku z `release/klucz-sha256.txt`, i dopiero wtedy opublikuje wydanie.
+
+Na Windowsie kroki 1 i 4 robi `START-podpisz.bat` (przenośna Java, klucz w `%USERPROFILE%\FlatClown-klucz`).
 
 ## Aplikacja na iPhone i iPad
 
