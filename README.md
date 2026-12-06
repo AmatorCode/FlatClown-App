@@ -3,6 +3,14 @@
 🇬🇧 [English version](README.en.md)
 
 [![Otwarcia aplikacji](https://kounter.kerolloz.dev/badge/amatorcode-flatclown-app?silent=true&style=for-the-badge&label=otwarcia%20aplikacji&color=ff3b5c)](https://amatorcode.github.io/FlatClown-App/)
+[![Wydanie](https://img.shields.io/github/v/release/AmatorCode/FlatClown-App?label=wydanie)](https://github.com/AmatorCode/FlatClown-App/releases/latest)
+[![Pobrania](https://img.shields.io/github/downloads/AmatorCode/FlatClown-App/total?label=pobrania)](https://github.com/AmatorCode/FlatClown-App/releases)
+[![Pobrania najnowszej wersji](https://img.shields.io/github/downloads/AmatorCode/FlatClown-App/latest/total?label=pobrania%20najnowszej)](https://github.com/AmatorCode/FlatClown-App/releases/latest)
+[![Gwiazdki](https://img.shields.io/github/stars/AmatorCode/FlatClown-App?label=gwiazdki&logo=github)](https://github.com/AmatorCode/FlatClown-App/stargazers)
+[![Forki](https://img.shields.io/github/forks/AmatorCode/FlatClown-App?label=forki&logo=github)](https://github.com/AmatorCode/FlatClown-App/forks)
+[![Ostatnia zmiana](https://img.shields.io/github/last-commit/AmatorCode/FlatClown-App?label=ostatnia%20zmiana)](https://github.com/AmatorCode/FlatClown-App/commits)
+[![Zgłoszenia](https://img.shields.io/github/issues/AmatorCode/FlatClown-App?label=zg%C5%82oszenia)](https://github.com/AmatorCode/FlatClown-App/issues)
+[![Licencja](https://img.shields.io/github/license/AmatorCode/FlatClown-App?label=licencja)](LICENSE)
 
 **Płaska Ziemia. Prawdziwa fizyka. Zero powagi.**
 *Flat Earth. Real physics. Zero seriousness.*
