@@ -28,6 +28,15 @@ jobs:
           echo "VER=$VER" >> "$GITHUB_ENV"
           cp android/app/build/outputs/apk/release/app-release-unsigned.apk "FlatClown-$VER-unsigned.apk"
           sha256sum "FlatClown-$VER-unsigned.apk"
+      - name: apksigner.jar (narzędzie do podpisu na komputerze autora)
+        run: |
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          cp "$BT/lib/apksigner.jar" apksigner.jar
+          echo "build-tools: $BT"; sha256sum apksigner.jar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apksigner
+          path: apksigner.jar
       - uses: actions/upload-artifact@v4
         with:
           name: FlatClown-${{ env.VER }}-unsigned
