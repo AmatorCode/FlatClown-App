@@ -1,4 +1,4 @@
-const VERSION='2026.12.06.05';
+const VERSION='2026.12.06.06';
 const C='flatclown-'+VERSION;
 const FILES=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./icon-180.png'];
 // Instalacja: pobiera nową wersję do osobnej pamięci, ale NIE włącza jej, dopóki użytkownik się nie zgodzi.
