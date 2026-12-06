@@ -1,0 +1,79 @@
+# FlatClown 🤡🌍
+
+**Płaska Ziemia. Prawdziwa fizyka. Zero powagi.**
+*Flat Earth. Real physics. Zero seriousness.*
+
+FlatClown to satyryczna aplikacja w stylu map „Flat Earth”: Ziemia jest talerzem z lodową ścianą zamiast Antarktydy, Słońce i Księżyc krążą nad nim… ale wszystko, co widać, jest liczone z prawdziwej astronomii jak na kuli ziemskiej. Im dłużej się patrzy, tym bardziej talerz się nie zgadza.
+
+▶ **Uruchom w przeglądarce:** https://amatorcode.github.io/FlatClown-App/
+(działa na Androidzie, iPhonie, Chromebooku i komputerze; można zainstalować jak aplikację)
+
+![FlatClown – widok główny](docs/screen-desktop.jpg)
+
+| Zaćmienie Słońca 2.08.2027 | Widok z boku | Telefon |
+|---|---|---|
+| ![](docs/screen-eclipse.jpg) | ![](docs/screen-side.jpg) | ![](docs/screen-phone.jpg) |
+
+## Co potrafi
+
+**Prawdziwa fizyka na płaskiej mapie**
+- Położenie Słońca i Księżyca liczone dla dowolnej daty i godziny; granica dnia i nocy ze zmierzchem, pory roku, dzień i noc polarna.
+- Fazy Księżyca, pływy (dwa garby wody), zorze polarne.
+- Prawdziwe zaćmienie Słońca 2.08.2027 (Gibraltar → Luksor) i zaćmienie Księżyca 31.12.2028 – na orbitach, po których krążą Słońce i Księżyc.
+- Samoloty na prawdziwych trasach (koła wielkie) i satelity „na balonach” na prawdziwych orbitach (ISS, Hubble, GPS…).
+- Roje meteorów według kalendarza, burze w tropikach, wahadło Foucaulta, statek znikający za horyzontem, tsunami 2011, erupcja Eyjafjallajökull 2010.
+- Linijka „płasko vs kula” i skala mapy Gleasona (z prawdziwym zniekształceniem wzdłuż równoleżników).
+
+**Część niepoważna**
+- Bogdan patrzy z góry i komentuje, Lucek odpowiada z dołu. Reptilianie, Latający Potwór Spaghetti, Nibiru, strażnicy Ściany Lodu, Trójkąt Bermudzki, kosmici pytający o złoto.
+- Car Bomba na Antarktydzie (fala uderzeniowa w zwolnionym tempie 3 km/s, widok z góry, z boku i w prawdziwej skali).
+- Lewiatan, który się budzi i poluje na płaskoziemców.
+- Kopuła, która zdmuchuje tornada.
+- Test dodawania do 10 dla dzieci.
+- Przy wyjściu: wypis ze szpitala, który dopasowuje się do kraju użytkownika.
+
+## Języki
+
+Aplikacja sama wybiera język urządzenia: **polski, angielski, niemiecki, hiszpański, francuski, włoski, portugalski, ukraiński**. Inne języki dostają wersję angielską. Język można zmienić w Menu → Język.
+
+## Instalacja jako aplikacja
+
+- **Android / Chromebook (Chrome):** otwórz stronę → menu ⋮ → „Zainstaluj aplikację”.
+- **iPhone / iPad (Safari):** Udostępnij → „Do ekranu początkowego”.
+- **Komputer:** w Chrome/Edge ikona instalacji w pasku adresu.
+
+Po instalacji działa też offline.
+
+## Uruchomienie lokalnie
+
+To jeden plik `index.html` bez zależności – można go po prostu otworzyć w przeglądarce. Do instalacji jako PWA potrzebny jest serwer HTTPS (np. GitHub Pages) albo lokalnie:
+
+```bash
+python3 -m http.server 8000
+# potem http://localhost:8000
+```
+
+## Struktura
+
+| Plik | Co to |
+|---|---|
+| `index.html` | cała aplikacja (grafika, fizyka, tłumaczenia) |
+| `manifest.json`, `sw.js`, `icon-*.png` | instalacja jako aplikacja i tryb offline |
+| `tools/i18n_src.txt` | tłumaczenia: `polski|en|de|es|fr|it|pt|uk` w jednej linii |
+| `tools/i18n_build.py` | wkleja tłumaczenia do `index.html` (`python3 tools/i18n_build.py`) |
+| `.github/workflows/pages.yml` | automatyczna publikacja na GitHub Pages |
+
+## Uwagi
+
+- Kontury lądów są uproszczone i rysowane ręcznie, astronomia używa przybliżonych wzorów (dokładność ok. 1°) – do zabawy wystarczy, do nawigacji nie.
+- **To satyra.** Postacie, wypis ze szpitala i diagnozy są zmyślone; nazwy miejsc na wypisie to popularne powiedzenia. Ziemia jest (mniej więcej) kulą.
+
+---
+
+### English summary
+
+FlatClown is a satirical flat-earth map where the Sun and Moon circle above a plate with an ice wall – but day and night, seasons, polar night, tides, eclipses, flight routes and satellite orbits are all computed with real globe astronomy. Includes Bogdan (above) and Lucek (below) arguing, reptilians, Nibiru, a slow-motion Tsar Bomba on Antarctica, a Leviathan, a kids' maths quiz, and a localized hospital discharge note on exit. Auto-detects the device language (PL, EN, DE, ES, FR, IT, PT, UK; others fall back to English). Single self-contained HTML file, installable as a PWA.
+
+## Licencja
+
+[MIT](LICENSE)
