@@ -1,5 +1,7 @@
 # FlatClown 🤡🌍
 
+🇬🇧 [English version](README.en.md)
+
 [![Otwarcia aplikacji](https://kounter.kerolloz.dev/badge/amatorcode-flatclown-app?silent=true&style=for-the-badge&label=otwarcia%20aplikacji&color=ff3b5c)](https://amatorcode.github.io/FlatClown-App/)
 
 **Płaska Ziemia. Prawdziwa fizyka. Zero powagi.**
@@ -40,11 +42,22 @@ Aplikacja sama wybiera język urządzenia: **polski, angielski, niemiecki, hiszp
 
 ## Instalacja jako aplikacja
 
-- **Android / Chromebook (Chrome):** otwórz stronę → menu ⋮ → „Zainstaluj aplikację”.
-- **iPhone / iPad (Safari):** Udostępnij → „Do ekranu początkowego”.
-- **Komputer:** w Chrome/Edge ikona instalacji w pasku adresu.
+W aplikacji: **☰ Menu → Zainstaluj aplikację** albo baner „Zainstaluj FlatClown na tym urządzeniu”, który pojawia się sam.
 
-Po instalacji działa też offline.
+- **Android, Chromebook, Chrome/Edge na komputerze:** jedno kliknięcie, systemowe okno instalacji.
+- **iPhone / iPad (Safari):** aplikacja pokazuje instrukcję: Udostępnij → „Do ekranu początkowego”.
+
+Po instalacji FlatClown działa offline, na pełnym ekranie i sam dopasowuje się do rozdzielczości i orientacji urządzenia (do 4K). Język ustawia się według systemu.
+
+### Aktualizacje
+
+Zainstalowana aplikacja sama sprawdza, czy jest nowa wersja (przy starcie, przy powrocie do aplikacji i co 30 minut). Gdy jest, **pyta o zgodę**; dopiero po kliknięciu „Zaktualizuj” pobiera nowe pliki i uruchamia się ponownie. „Później” – zapyta znowu za kilka godzin. Ręcznie: ☰ Menu → Sprawdź aktualizacje.
+
+Wydanie nowej wersji (dla autora): `python3 tools/bump_version.py`, potem commit i push na `main`.
+
+## Wesprzyj
+
+Jak ci się podoba, to wesprzyj twórcę: **[paypal.me/pwrp543](https://paypal.me/pwrp543)** (przycisk ♥ Wesprzyj u góry aplikacji).
 
 ## Uruchomienie lokalnie
 
@@ -61,6 +74,8 @@ python3 -m http.server 8000
 |---|---|
 | `index.html` | cała aplikacja (grafika, fizyka, tłumaczenia) |
 | `manifest.json`, `sw.js`, `icon-*.png` | instalacja jako aplikacja i tryb offline |
+| `version.json` | numer bieżącej wersji – według niego aplikacje wykrywają aktualizacje |
+| `tools/bump_version.py` | podbija wersję w `index.html`, `sw.js` i `version.json` |
 | `tools/i18n_src.txt` | tłumaczenia: `polski|en|de|es|fr|it|pt|uk` w jednej linii |
 | `tools/i18n_build.py` | wkleja tłumaczenia do `index.html` (`python3 tools/i18n_build.py`) |
 
@@ -78,6 +93,10 @@ Plakietka u góry pokazuje, ile razy otwarto aplikację pod adresem `amatorcode.
 - **To satyra.** Postacie, wypis ze szpitala i diagnozy są zmyślone; nazwy miejsc na wypisie to popularne powiedzenia. Ziemia jest (mniej więcej) kulą.
 
 ---
+
+### English
+
+Full English description: [README.en.md](README.en.md)
 
 ### English summary
 
