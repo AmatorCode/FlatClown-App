@@ -1,0 +1,55 @@
+name: Publish signed APK
+
+# Uruchamia się, gdy do release/ trafi podpisany APK (FlatClown-<wersja>.apk).
+# Publikuje go TYLKO jeśli jest podpisany kluczem autora (odcisk w release/klucz-sha256.txt).
+on:
+  push:
+    branches: [main]
+    paths: ['release/*.apk']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify signature and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          WANT=$(tr -d ' \r\n:' < release/klucz-sha256.txt | tr 'A-F' 'a-f')
+          [ ${#WANT} -eq 64 ] || { echo "Brak poprawnego odcisku w release/klucz-sha256.txt"; exit 1; }
+          for APK in release/FlatClown-*.apk; do
+            NAME=$(basename "$APK"); VER=${NAME#FlatClown-}; VER=${VER%.apk}
+            echo "== $NAME (wersja $VER)"
+            "$BT/apksigner" verify --print-certs "$APK" > certs.txt
+            cat certs.txt
+            GOT=$(grep -m1 'certificate SHA-256 digest' certs.txt | awk '{print $NF}' | tr 'A-F' 'a-f')
+            if [ "$GOT" != "$WANT" ]; then echo "ODRZUCONO: obcy klucz ($GOT)"; exit 1; fi
+            PKG=$("$BT/aapt2" dump badging "$APK" | grep -m1 '^package:')
+            echo "$PKG"
+            echo "$PKG" | grep -q "name='pl.amatorcode.flatclown'" || { echo "Zła nazwa pakietu"; exit 1; }
+            echo "$PKG" | grep -q "versionName='$VER'" || { echo "Wersja w APK nie zgadza się z nazwą pliku"; exit 1; }
+            TAG="v$VER"
+            STATE=$(gh release view "$TAG" --json isDraft -q .isDraft 2>/dev/null || echo none)
+            if [ "$STATE" = "false" ]; then
+              CUR=$(gh release view "$TAG" --json assets -q '.assets[].name' | grep -c "^$NAME$" || true)
+              [ "$CUR" -gt 0 ] && { echo "$TAG już opublikowane z $NAME – pomijam."; continue; }
+            fi
+            if [ "$STATE" = "none" ]; then
+              gh release create "$TAG" "$APK" --draft --target "$GITHUB_SHA" --title "FlatClown $VER" \
+                --notes "Android: FlatClown-$VER.apk (podpisany kluczem autora)."
+            else
+              gh release upload "$TAG" "$APK" --clobber
+            fi
+            for A in $(gh release view "$TAG" --json assets -q '.assets[].name' | grep -- '-unsigned\.apk$' || true); do
+              gh release delete-asset "$TAG" "$A" -y
+            done
+            gh release edit "$TAG" --draft=false --latest
+            echo "OPUBLIKOWANO $TAG"
+          done

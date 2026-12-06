@@ -21,3 +21,5 @@ android/app/src/main/assets/www/
 ios/FlatClown/www/
 ios/FlatClown.xcodeproj/
 ios/Version.xcconfig
+# Podpisane APK do publikacji (sprawdzane przez publish-apk.yml)
+!release/*.apk
