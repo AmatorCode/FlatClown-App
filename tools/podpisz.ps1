@@ -14,7 +14,7 @@ function Krok($t) { Write-Host ''; Write-Host "=== $t ===" -ForegroundColor Cyan
 $jar = Join-Path $D 'apksigner.jar'
 if (-not (Test-Path $jar)) { throw "Brak apksigner.jar w $D" }
 if ((Get-FileHash $jar -Algorithm SHA256).Hash.ToLower() -ne $APKSIGNER_SHA) { throw 'apksigner.jar ma zly skrot SHA-256 – przerywam.' }
-$in = Get-ChildItem $D -Filter '*-unsigned.apk' | Sort-Object LastWriteTime | Select-Object -Last 1
+$in = Get-ChildItem $D -Filter 'FlatClown-*-unsigned.apk' | Sort-Object { [version](($_.Name -replace '^FlatClown-','' -replace '-unsigned\.apk$','') -replace '\.0+(\d)','.$1') } | Select-Object -Last 1
 if (-not $in) { throw "Brak pliku *-unsigned.apk w $D" }
 
 # --- 1. Java (przenosna, bez instalacji) ---
