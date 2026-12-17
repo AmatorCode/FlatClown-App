@@ -6,6 +6,7 @@
 [![Release](https://img.shields.io/github/v/release/AmatorCode/FlatClown-App?label=release)](https://github.com/AmatorCode/FlatClown-App/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/AmatorCode/FlatClown-App/total?label=downloads)](https://github.com/AmatorCode/FlatClown-App/releases)
 [![Latest downloads](https://img.shields.io/github/downloads/AmatorCode/FlatClown-App/latest/total?label=latest%20downloads)](https://github.com/AmatorCode/FlatClown-App/releases/latest)
+[![Like](https://kounter.kerolloz.dev/badge/amatorcode-flatclown-app-likes?style=flat&color=e3405f&label=%F0%9F%91%8D%20likes&silent=true)](https://amatorcode.github.io/AmatorCode/like.html?p=FlatClown-App)
 [![Stars](https://img.shields.io/github/stars/AmatorCode/FlatClown-App?label=stars&logo=github)](https://github.com/AmatorCode/FlatClown-App/stargazers)
 [![Forks](https://img.shields.io/github/forks/AmatorCode/FlatClown-App?label=forks&logo=github)](https://github.com/AmatorCode/FlatClown-App/forks)
 [![Last commit](https://img.shields.io/github/last-commit/AmatorCode/FlatClown-App?label=last%20commit)](https://github.com/AmatorCode/FlatClown-App/commits)
